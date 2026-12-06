@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SERVICELAB – Service HP, Laptop & Gadget</title>
+<meta name="description" content="SERVICELAB: Home Workshop service HP, laptop, dan gadget di Yogyakarta. Buat janji via WhatsApp, diagnosa transparan, bergaransi.">
+<script>document.documentElement.className="js"</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EBDD;--surface:#FFFFFF;--sand:#EADCC2;--ink:#1B1A17;--muted:#6B6356;--line:#D9CDB6;--accent:#FF6A1A;
+--e:cubic-bezier(.22,.8,.24,1);--disp:'Bricolage Grotesque','Segoe UI',system-ui,Roboto,sans-serif;--body:'Figtree','Segoe UI',system-ui,Roboto,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg) radial-gradient(rgba(27,26,23,.09) 1px,transparent 1.3px) 0 0/24px 24px;color:var(--ink);font:400 1.0625rem/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.page{overflow-x:hidden}
+h1,h2,h3{font-family:var(--disp);margin:0;letter-spacing:-.02em;line-height:1.08}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+.bar{position:fixed;left:0;right:0;top:0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:60;pointer-events:none}
+
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 0}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font:800 1.3rem var(--disp);letter-spacing:-.02em}
+.brand svg{width:36px;height:36px;flex:none}.brand b{color:var(--accent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;background:var(--accent);color:var(--ink);font:600 1rem var(--body);padding:.75rem 1.3rem;border-radius:999px;text-decoration:none;border:2px solid var(--ink);cursor:pointer;transition:transform .3s var(--e),box-shadow .3s var(--e),background .25s,color .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 5px 0 var(--ink)}
+.btn:active{transform:translateY(0) scale(.97);box-shadow:none}
+.btn.ghost{background:transparent}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.75rem}
+
+/* hero */
+.hero{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(2rem,5vw,4rem);align-items:center;padding:clamp(1.5rem,5vw,4rem) 0 clamp(2.5rem,6vw,5rem)}
+.hcopy,.picker{position:relative;z-index:1;min-width:0}
+.hero h1{font-size:clamp(2.5rem,6.6vw,4.9rem);font-weight:800}
+.ln{display:block}.ln.mu{color:var(--muted)}
+.wd{display:inline-block;white-space:nowrap}
+.lt{display:inline-block;transition:transform .3s var(--e),color .3s;animation:lt 1s var(--e) backwards;animation-delay:calc(var(--i)*28ms + 120ms)}
+.lt:hover{transform:translateY(-.1em);color:var(--accent)}
+@keyframes lt{from{opacity:0;transform:translateY(.6em) rotate(6deg)}}
+.lead{max-width:34rem;margin-top:1.4rem;color:var(--muted);font-size:1.12rem;animation:up .9s var(--e) .55s backwards}
+.hero .actions{animation:up .9s var(--e) .7s backwards}
+.note{margin-top:1.1rem;font-size:.95rem;font-weight:500;animation:up .9s var(--e) .85s backwards}
+.picker{background:var(--surface);border:2px solid var(--ink);border-radius:26px;padding:clamp(1.15rem,3vw,1.6rem);box-shadow:7px 7px 0 var(--accent);animation:up 1s var(--e) .45s backwards}
+@keyframes up{from{opacity:0;transform:translateY(28px)}}
+.picker h2{font-size:1.45rem}.hint{color:var(--muted);font-size:.95rem;margin:.4rem 0 1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:999px;padding:.6rem .95rem;min-height:44px;cursor:pointer;transition:background .25s,border-color .25s,transform .3s var(--e)}
+.chip:hover{border-color:var(--ink);transform:translateY(-2px)}.chip:active{transform:scale(.95)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--ink);font-weight:600}
+.result{margin-top:1.3rem;padding-top:1.2rem;border-top:2px dashed var(--line)}
+.result h3{font-size:1.4rem}.result p{color:var(--muted);margin:.5rem 0 1.1rem}
+.result.pop{animation:pop .5s var(--e)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}}
+.gearbg{display:none}
+@media (min-width:1000px){
+ .gearbg{display:block;position:absolute;right:-60px;top:-50px;width:320px;opacity:.3;pointer-events:none;z-index:0}
+ .gearbg svg{display:block;width:100%;animation:spin 70s linear infinite}
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* marquee */
+.mq{overflow:hidden;padding:1.8rem 0;margin-bottom:.5rem}
+.mqr{transform:rotate(-1.5deg);margin:0 -4%}
+.mqi{display:flex;width:max-content;background:var(--accent);border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);animation:mq 34s linear infinite}
+.mq:hover .mqi{animation-play-state:paused}
+.tr{display:flex;flex:none}
+.tr span{display:flex;align-items:center;padding:.85rem 0;font:700 1.3rem var(--disp);white-space:nowrap}
+.tr span::after{content:"";width:.55rem;height:.55rem;border-radius:50%;background:var(--ink);margin:0 1.6rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(2.75rem,7vw,5rem) 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:1.25rem 2rem;flex-wrap:wrap;margin-bottom:2rem}
+.head h2{font-size:clamp(2rem,4.6vw,3.2rem);font-weight:800}
+.head p{max-width:27rem;color:var(--muted)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1.4rem}
+.steps li{border-top:2px solid var(--ink);padding-top:1rem}
+.n{display:grid;place-items:center;width:2.3rem;height:2.3rem;border-radius:50%;background:var(--accent);border:2px solid var(--ink);font:700 1rem var(--disp);margin-bottom:.8rem;transition:transform .4s var(--e)}
+.steps li:hover .n{transform:scale(1.15) rotate(-8deg)}
+.steps h3{font-size:1.15rem}.steps p{color:var(--muted);font-size:.95rem;margin-top:.4rem}
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,5vw,4rem);border-top:2px solid var(--ink)}
+.row{position:relative;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.row::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--accent);transition:width .5s var(--e)}
+.row:hover::after{width:100%}
+.row h3{font-size:1.22rem;transition:transform .4s var(--e)}.row:hover h3{transform:translateX(8px)}
+.row p{color:var(--muted);font-size:.98rem;margin-top:.3rem}
+.brands{margin-top:1.4rem;font-weight:500}
+.band{background:var(--sand);border-radius:32px;margin:0 clamp(.4rem,2vw,1.5rem)}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.6rem}
+.why>div{border-top:4px solid var(--accent);padding-top:1rem;transition:transform .4s var(--e)}
+.why>div:hover{transform:translateY(-6px)}
+.why h3{font-size:1.2rem}.why p{color:var(--muted);margin-top:.45rem;font-size:.97rem}
+.quotes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2rem}
+.quotes figure{margin:0;background:var(--surface);border:2px solid var(--ink);border-radius:22px;padding:1.4rem;transition:transform .4s var(--e),box-shadow .4s var(--e)}
+.quotes figure:hover{transform:translateY(-6px);box-shadow:0 8px 0 var(--accent)}
+.quotes blockquote{margin:0}.quotes figcaption{margin-top:1rem;font-weight:600;font-size:.95rem}
+.quotes figcaption span{display:block;font-weight:400;color:var(--muted)}
+.faq{border-top:2px solid var(--ink);max-width:780px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:1.1rem 2.2rem 1.1rem 0;font:700 1.12rem var(--disp);position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:.2rem;top:.8rem;font-size:1.6rem;color:var(--accent);transition:transform .35s var(--e)}
+details[open] summary::after{transform:rotate(45deg)}
+details[open] p{animation:drop .45s var(--e)}
+@keyframes drop{from{opacity:0;transform:translateY(-8px)}}
+details p{color:var(--muted);padding:0 0 1.2rem;max-width:42rem}
+.cta h2{font-size:clamp(2.1rem,5.4vw,3.8rem);font-weight:800;max-width:44rem}
+.sub{margin-top:1rem;color:var(--muted);font-size:1.12rem}
+.addr{margin-top:.4rem;color:var(--ink);font-weight:500;font-size:1rem}
+footer{border-top:1px solid var(--line);padding:2rem 0 5.5rem;color:var(--muted);font-size:.95rem}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.5rem 2rem;align-items:start}
+.fgrid strong{display:block;color:var(--ink);font-weight:600;margin-bottom:.25rem}
+.lnk{display:inline-block;margin-top:.5rem;color:var(--ink);font-weight:600;text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.credit{margin-top:1.8rem;color:var(--ink);font-weight:500}
+.fab{position:fixed;right:calc(1rem + env(safe-area-inset-right,0px));bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:50;box-shadow:0 4px 0 var(--ink);animation:up 1s var(--e) 1.4s backwards}
+.fab svg{width:22px;height:22px;flex:none}
+
+/* muncul saat scroll */
+.js .rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--e),transform .9s var(--e);transition-delay:var(--d,0s)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.list{grid-template-columns:minmax(0,1fr)}.quotes{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.top .btn{padding:.6rem 1rem;min-height:44px;font-size:.92rem}.picker{box-shadow:5px 5px 0 var(--accent)}}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}.lt,.lead,.hero .actions,.note,.picker,.fab,.gearbg svg,.mqi{animation:none}
+ .js .rv{transform:none;transition:opacity .4s}.bar{display:none}
+}
+</style>
+</head>
+<body>
+<div class="bar" id="bar"></div>
+<div class="page">
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#" aria-label="SERVICELAB beranda">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="11" fill="#FF6A1A" stroke="#1B1A17" stroke-width="2.5"/><path d="M24.5 9.5a7 7 0 0 0-6.6 9.3L9.8 26.9a2.6 2.6 0 0 0 3.7 3.7l8.1-8.1a7 7 0 0 0 9.3-6.6l-4.2 4.2-3.3-.8-.8-3.3 4.2-4.2a7 7 0 0 0-2.5-.3Z" fill="#1B1A17"/></svg>
+      <span>SERVICE<b>LAB</b></span>
+    </a>
+    <a class="btn wa" href="#" target="_blank" rel="noopener">Chat WhatsApp</a>
+  </header>
+  <main>
+    <div class="hero">
+      <div class="gearbg" id="gear" aria-hidden="true"></div>
+      <div class="hcopy">
+        <h1 class="split"><span class="ln">Gadget Bermasalah?</span><span class="ln mu">Serahkan ke SERVICELAB.</span></h1>
+        <p class="lead">Home Workshop spesialis hardware dan software untuk HP, laptop, dan gadget. Buat janji lewat WhatsApp, antar unit ke workshop atau pilih COD/antar-jemput, lalu unit Anda langsung ditangani tanpa antre.</p>
+        <div class="actions"><a class="btn wa" href="#" target="_blank" rel="noopener">Buat Janji via WhatsApp</a><a class="btn ghost" href="#layanan">Lihat Layanan</a></div>
+        <p class="note">Diagnosa transparan di awal. Biaya dikonfirmasi sebelum unit dibongkar.</p>
+      </div>
+      <div class="picker" aria-live="polite">
+        <h2>Apa Masalah Gadget Anda?</h2>
+        <p class="hint">Pilih gejalanya, lalu kami tunjukkan layanan yang tepat.</p>
+        <div class="chips" id="chips"></div>
+        <div class="result" id="result"></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="mq" aria-hidden="true"><div class="mqr"><div class="mqi">
+  <div class="tr"><span>Pengerjaan Cepat</span><span>Hasil Rapi &amp; Bergaransi</span><span>Harga Terjangkau</span><span>Pelayanan Profesional</span></div>
+  <div class="tr"><span>Pengerjaan Cepat</span><span>Hasil Rapi &amp; Bergaransi</span><span>Harga Terjangkau</span><span>Pelayanan Profesional</span></div>
+</div></div></div>
+
+<section id="alur"><div class="wrap">
+  <div class="head"><h2>Alur Service yang Simpel dan Jelas</h2><p>Dari konsultasi sampai unit kembali, setiap tahap kami kabari lewat WhatsApp.</p></div>
+  <ol class="steps">
+    <li><span class="n">1</span><h3>Konsultasi via WhatsApp</h3><p>Ceritakan keluhan gadget Anda dan buat janji.</p></li>
+    <li><span class="n">2</span><h3>Antar Unit atau COD</h3><p>Datang ke workshop sesuai jadwal janji, atau pilih antar-jemput.</p></li>
+    <li><span class="n">3</span><h3>Konfirmasi Biaya</h3><p>Unit didiagnosa lebih dulu. Rincian kerusakan dan biaya kami sampaikan sebelum unit dibongkar.</p></li>
+    <li><span class="n">4</span><h3>Pengerjaan</h3><p>Dikerjakan setelah Anda setuju, dengan kabar progres lewat WhatsApp.</p></li>
+    <li><span class="n">5</span><h3>Selesai &amp; Bergaransi</h3><p>Unit dites, lalu diserahkan dengan <span data-g>garansi service</span>.</p></li>
+  </ol>
+  <div class="actions"><a class="btn wa" href="#" target="_blank" rel="noopener">Mulai Konsultasi Sekarang</a></div>
+</div></section>
+
+<section id="layanan"><div class="wrap">
+  <div class="head"><h2>Layanan Kami</h2><p>Dari layar pecah sampai laptop mati total, semua ditangani langsung di satu workshop.</p></div>
+  <div class="list">
+    <div class="row"><h3>Penggantian Layar</h3><p>Layar pecah, bergaris, atau blank? Kami ganti sesuai tipe gadget Anda.</p></div>
+    <div class="row"><h3>Penggantian Baterai</h3><p>Baterai boros, cepat habis, atau menggembung? Ganti agar kembali awet.</p></div>
+    <div class="row"><h3>Install Ulang Windows</h3><p>Laptop sering error atau lambat? Kami install ulang lengkap dengan driver.</p></div>
+    <div class="row"><h3>Upgrade RAM &amp; SSD</h3><p>Tambah RAM dan pasang SSD agar laptop jauh lebih cepat dan responsif.</p></div>
+    <div class="row"><h3>Service Power Bank</h3><p>Perbaikan power bank yang tidak mengisi atau cepat habis, termasuk upgrade.</p></div>
+    <div class="row"><h3>Service Laptop &amp; PC</h3><p>Mati total, panas berlebih, atau lemot? Kami periksa dan perbaiki.</p></div>
+    <div class="row"><h3>Install Custom ROM</h3><p>Untuk modifikasi sistem atau mengganti OS Android sesuai kebutuhan, khusus perangkat yang kompatibel.</p></div>
+    <div class="row"><h3>Service Software HP</h3><p>Flash ulang, pemulihan sistem, dan buka kunci untuk HP milik Anda yang bootloop atau error software.</p></div>
+    <div class="row"><h3>Perbaikan Hardware Lainnya</h3><p>Perbaikan IC, konektor charger, atau gadget terkena air. Kami diagnosa dulu sebelum bertindak.</p></div>
+  </div>
+  <p class="brands">Menangani <span data-cfg="merek">HP, laptop, dan gadget berbagai merek</span>.</p>
+  <div class="actions"><a class="btn wa" href="#" target="_blank" rel="noopener">Tanya Layanan via WhatsApp</a></div>
+</div></section>
+
+<div class="band"><section><div class="wrap">
+  <div class="head"><h2>Kenapa Memilih SERVICELAB</h2><p>Gadget kembali normal, aktivitas pun lebih lancar.</p></div>
+  <div class="why">
+    <div><h3>Biaya Lebih Terjangkau</h3><p>Home Workshop tanpa sewa ruko mahal, jadi biaya service bisa lebih ringan.</p></div>
+    <div><h3>Diagnosa Transparan</h3><p>Kerusakan dicek dan biaya dikonfirmasi sebelum unit dibongkar. Tidak ada pengerjaan tanpa persetujuan Anda.</p></div>
+    <div><h3>Pengerjaan Teliti</h3><p>Dikerjakan rapi dan hati-hati, satu per satu.</p></div>
+    <div><h3>Janji Dulu, Tanpa Antre</h3><p>Karena by appointment, unit Anda langsung ditangani sesuai jadwal.</p></div>
+    <div><h3><span data-g="cap">Garansi service</span></h3><p>Berlaku untuk pekerjaan yang kami kerjakan. Kerusakan baru akibat benturan atau cairan tidak termasuk.</p></div>
+  </div>
+</div></section></div>
+
+<section id="testimoni"><div class="wrap">
+  <div class="head"><h2>Kata Pelanggan Kami</h2></div>
+  <div class="quotes" id="quotes"></div>
+</div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+  <div class="head"><h2>Pertanyaan yang Sering Diajukan</h2></div>
+  <div class="faq">
+    <details><summary>Apakah harus janjian dulu?</summary><p>Ya. Hubungi kami lewat WhatsApp, pilih jadwal, dan unit Anda langsung ditangani tanpa antre. Workshop kami ada di Mantrijeron, Kota Yogyakarta. Kunjungan hanya dengan janji.</p></details>
+    <details><summary>Berapa estimasi biayanya?</summary><p>Tergantung jenis kerusakan dan sparepart. Setelah diagnosa awal, kami kirim rincian biaya dan baru mengerjakan setelah Anda setuju.</p></details>
+    <details><summary>Berapa lama pengerjaannya?</summary><p>Perbaikan ringan seperti install ulang atau ganti baterai umumnya lebih cepat. Kerusakan hardware atau sparepart yang perlu dipesan butuh waktu lebih lama. Estimasi kami sampaikan saat konfirmasi biaya.</p></details>
+    <details><summary>Apakah data pribadi saya aman?</summary><p>Kami hanya mengakses perangkat sebatas keperluan service dan tidak membuka data pribadi Anda. Sebaiknya backup data penting sebelum service.</p></details>
+    <details><summary>Bagaimana layanan COD/antar-jemput?</summary><p>Tersedia di <span data-cfg="cod">area yang kami konfirmasi lewat WhatsApp</span>. Jadwal mengikuti janji, dan biaya antar-jemput (jika ada) kami sampaikan di awal.</p></details>
+  </div>
+  <div class="actions"><a class="btn wa" href="#" target="_blank" rel="noopener">Tanya Lewat WhatsApp</a></div>
+</div></section>
+
+<section class="cta" id="kontak" style="padding-top:0"><div class="wrap">
+  <h2>Siap Memperbaiki Gadget Anda?</h2>
+  <p class="sub">Buat janji via WhatsApp, kami jadwalkan agar langsung ditangani.</p>
+  <p class="sub addr">Jl. Suripto No.911a, Mantrijeron, Kota Yogyakarta 55143</p>
+  <div class="actions">
+    <a class="btn wa" href="#" target="_blank" rel="noopener">Buat Janji Sekarang</a>
+    <a class="btn ghost" href="tel:+62895622686704">+62 895-6226-86704</a>
+    <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.%20Suripto%20No.911a%2C%20Mantrijeron%2C%20Kota%20Yogyakarta" target="_blank" rel="noopener">Lihat Lokasi Workshop</a>
+  </div>
+</div></section>
+
+<div class="wrap"><footer>
+  <div class="fgrid">
+    <div><strong>Workshop</strong><span data-cfg="lokasi">Jl. Suripto No.911a, Mantrijeron, Kec. Mantrijeron, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55143.</span><span style="display:block;margin-top:.25rem">Kunjungan hanya dengan janji.</span><a class="lnk" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.%20Suripto%20No.911a%2C%20Mantrijeron%2C%20Kota%20Yogyakarta" target="_blank" rel="noopener">Buka di Google Maps</a></div>
+    <div><strong>Area COD / antar-jemput</strong><span data-cfg="cod">Dikonfirmasi via WhatsApp saat membuat janji.</span></div>
+    <div><strong>Jam operasional</strong><span data-cfg="jam">Konsultasi WhatsApp setiap hari. Drop unit dan COD sesuai janji.</span></div>
+    <div><a class="btn wa" href="#" target="_blank" rel="noopener">Chat WhatsApp +62 895-6226-86704</a></div>
+  </div>
+  <p class="credit">© 2026 SERVICELAB by FRENDO-TEAM</p>
+</footer></div>
+</div>
+
+<a class="btn fab wa" href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z" fill="currentColor"/></svg>Chat WA</a>
+
+<script>
+/* Isi data di sini. Kosongkan ("") untuk memakai teks bawaan. */
+var CFG={
+  lokasi:"",   /* contoh: "Workshop di Mantrijeron, Yogyakarta." */
+  cod:"",      /* contoh: "Kota Yogyakarta dan sekitarnya" */
+  jam:"",      /* contoh: "Konsultasi WhatsApp setiap hari 09.00–20.00. Drop unit dan COD sesuai janji." */
+  merek:"",    /* contoh: "semua merek Android, iPhone, laptop Windows, dan MacBook" */
+  garansi:""   /* contoh: "14 hari" */
+};
+var NUM="62895622686704";
+function $(s){return [].slice.call(document.querySelectorAll(s))}
+function wa(t){return "https://wa.me/"+NUM+"?text="+encodeURIComponent(t)}
+$("a.wa").forEach(function(a){a.href=wa("Halo SERVICELAB, saya ingin membuat janji service.")});
+$("[data-cfg]").forEach(function(e){var v=CFG[e.getAttribute("data-cfg")];if(v)e.textContent=v});
+$("[data-g]").forEach(function(e){var t="garansi service"+(CFG.garansi?" "+CFG.garansi:"");if(e.getAttribute("data-g")==="cap")t=t.charAt(0).toUpperCase()+t.slice(1);e.textContent=t});
+
+/* judul hero: huruf per huruf */
+var n=0;
+$(".split .ln").forEach(function(l){
+  var w=l.textContent.trim().split(" ");l.setAttribute("aria-label",w.join(" "));
+  l.innerHTML=w.map(function(x){return '<span class="wd" aria-hidden="true">'+x.split("").map(function(c){return '<span class="lt" style="--i:'+(n++)+'">'+c+'</span>'}).join("")+'</span>'}).join(" ");
+});
+
+/* gir dekoratif (hanya tampil di layar lebar) */
+(function(){
+  var t=12,R=190,r=160,s=Math.PI*2/t,d="";
+  for(var i=0;i<t;i++){var a=i*s;[[a,r],[a+.12*s,R],[a+.38*s,R],[a+.5*s,r]].forEach(function(q,k){d+=(i+k?"L":"M")+(Math.cos(q[0])*q[1]).toFixed(1)+" "+(Math.sin(q[0])*q[1]).toFixed(1)})}
+  document.getElementById("gear").innerHTML='<svg viewBox="-200 -200 400 400"><path d="'+d+'Z" fill="none" stroke="#FF6A1A" stroke-width="5" stroke-linejoin="round"/><circle r="64" fill="none" stroke="#FF6A1A" stroke-width="5"/></svg>';
+})();
+
+/* pemilih gejala */
+var items=[
+ {k:"Layar pecah",t:"Penggantian Layar",d:"Layar pecah, bergaris, atau tidak merespons sentuhan? Kami ganti sesuai tipe gadget Anda."},
+ {k:"Baterai boros",t:"Penggantian Baterai",d:"Baterai cepat habis atau menggembung? Ganti agar kembali awet."},
+ {k:"Laptop lemot",t:"Install Ulang Windows, Upgrade RAM & SSD",d:"Kami install ulang dan upgrade supaya laptop kembali cepat."},
+ {k:"HP bootloop",t:"Service Software HP",d:"Flash ulang dan pemulihan sistem untuk HP yang bootloop atau error software."},
+ {k:"Power bank tidak mengisi",t:"Service Power Bank",d:"Power bank tidak mengisi atau cepat habis? Kami periksa dan perbaiki."},
+ {k:"Laptop atau PC mati total",t:"Service Laptop & PC",d:"Bawa ke workshop, kami diagnosa dulu sebelum dibongkar."},
+ {k:"Terkena air atau kerusakan lain",t:"Perbaikan Hardware Lainnya",d:"Perbaikan IC, konektor charger, atau gadget terkena air. Ceritakan masalahnya."}
+];
+var chips=document.getElementById("chips"),res=document.getElementById("result");
+function show(i){
+  var it=items[i];
+  [].forEach.call(chips.children,function(c,j){c.setAttribute("aria-pressed",j===i?"true":"false")});
+  res.className="result";
+  res.innerHTML="<h3></h3><p></p><a class='btn' target='_blank' rel='noopener'>Tanya via WhatsApp</a>";
+  res.querySelector("h3").textContent=it.t;res.querySelector("p").textContent=it.d;
+  res.querySelector("a").href=wa("Halo SERVICELAB, gadget saya bermasalah: "+it.k+". Boleh tanya biaya dan jadwal janjinya?");
+  void res.offsetWidth;res.className="result pop";
+}
+items.forEach(function(it,i){
+  var b=document.createElement("button");b.className="chip";b.type="button";b.textContent=it.k;b.setAttribute("aria-pressed","false");
+  b.onclick=function(){show(i)};chips.appendChild(b);
+});
+show(0);
+
+/* Contoh testimoni. Ganti dengan testimoni asli pelanggan. */
+var Q=[
+ ["Layar HP pecah, saya janjian lewat WhatsApp lalu datang ke workshop. Langsung dikerjakan, biayanya dijelaskan di awal dan sesuai.","Rina","Penggantian Layar"],
+ ["Laptop lemot sekali. Pakai COD, unit diambil dan dikembalikan sesuai jadwal. Setelah upgrade SSD jadi cepat.","Dimas","Upgrade RAM & SSD"],
+ ["HP bootloop. Dicek dulu dan dikabari tiap tahap lewat WhatsApp. Datanya aman.","Fitri","Service Software HP"]
+];
+var qs=document.getElementById("quotes");
+Q.forEach(function(q){
+  var f=document.createElement("figure"),b=document.createElement("blockquote"),c=document.createElement("figcaption"),s=document.createElement("span");
+  b.textContent="\u201C"+q[0]+"\u201D";c.textContent=q[1];s.textContent=q[2];c.appendChild(s);f.appendChild(b);f.appendChild(c);qs.appendChild(f);
+});
+
+/* muncul halus saat scroll */
+(function(){
+  var els=$("section .head,.steps li,.row,.brands,.why>div,.quotes figure,details,section .actions,.cta .sub,.fgrid>*,.credit");
+  if(!("IntersectionObserver" in window)){document.documentElement.className="";return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);el.classList.add("in");
+    setTimeout(function(){el.classList.remove("rv","in");el.style.removeProperty("--d")},1800);
+  })},{threshold:.1,rootMargin:"0px 0px -5% 0px"});
+  els.forEach(function(el){
+    var i=[].indexOf.call(el.parentNode.children,el);
+    el.style.setProperty("--d",(i%6)*.08+"s");el.classList.add("rv");io.observe(el);
+  });
+})();
+
+/* garis progres scroll */
+(function(){
+  var bar=document.getElementById("bar"),tick=false;
+  function up(){var h=document.documentElement.scrollHeight-window.innerHeight;bar.style.transform="scaleX("+(h>0?Math.min(1,window.pageYOffset/h):0)+")";tick=false}
+  window.addEventListener("scroll",function(){if(!tick){tick=true;requestAnimationFrame(up)}},{passive:true});up();
+})();
+</script>
+</body>
+</html>
